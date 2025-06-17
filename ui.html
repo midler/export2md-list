@@ -58,17 +58,18 @@
     </style>
   </head>
   <body>
-    <div style="margin-bottom:10px;">
-      <label for="listType" style="font-size:13px;">Тип списка:</label>
-      <select id="listType" style="margin-left:8px; font-size:13px; padding:2px 6px; border-radius:4px; border:1px solid #d1d5db;">
-        <option value="-">Маркер (-)</option>
-        <option value="1.">Нумерация (1.)</option>
-        <option value="- [ ]">Чекбокс (- [ ])</option>
-      </select>
-    </div>
-    <textarea id="markdownText" readonly></textarea>
-    <button id="copyButton">Скопировать</button>
-    <script>
+      <!-- Removed resize buttons -->
+      <div style="margin-bottom:10px;">
+        <label for="listType" style="font-size:13px;">List type:</label>
+        <select id="listType" style="margin-left:8px; font-size:13px; padding:2px 6px; border-radius:4px; border:1px solid #d1d5db;">
+          <option value="-">Bullet (-)</option>
+          <option value="1.">Numbered (1.)</option>
+          <option value="- [ ]">Checkbox (- [ ])</option>
+        </select>
+      </div>
+      <textarea id="markdownText" readonly></textarea>
+      <button id="copyButton">Copy</button>
+      <script>
       const markdownTextArea = document.getElementById('markdownText');
       const copyButton = document.getElementById('copyButton');
       const listTypeSelect = document.getElementById('listType');
@@ -82,10 +83,10 @@
       copyButton.addEventListener('click', () => {
         markdownTextArea.select();
         document.execCommand('copy');
-        copyButton.textContent = 'Скопировано!';
+        copyButton.textContent = 'Copied!';
         copyButton.classList.add('copied');
         setTimeout(() => {
-          copyButton.textContent = 'Скопировать';
+          copyButton.textContent = 'Copy';
           copyButton.classList.remove('copied');
         }, 1200);
       });
