@@ -1,14 +1,93 @@
 <!DOCTYPE html>
 <html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Export to Markdown</title>
+    <style>
+      html, body {
+        height: 100%;
+      }
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f7f7f9;
+        margin: 0;
+        padding: 20px;
+        min-width: 220px;
+        min-height: 180px;
+        height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+      }
+      .resize-btn { display: none; }
+      #markdownText {
+        width: 100%;
+        flex: 1 1 auto;
+        min-height: 0;
+        font-size: 14px;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        padding: 10px;
+        margin-top: 10px;
+        box-sizing: border-box;
+        resize: none;
+        display: block;
+        background: #fff;
+      }
+      #copyButton {
+        margin-top: 10px;
+        background: #10b981;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      #copyButton.copied {
+        background: #059669;
+      }
+      .fade-in {
+        animation: fadeIn 0.3s;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    </style>
+  </head>
   <body>
-    <button id="generateButton">Generate Markdown</button>
-    <textarea id="markdownText" style="display:none;"></textarea>
+    <div style="margin-bottom:10px;">
+      <label for="listType" style="font-size:13px;">Тип списка:</label>
+      <select id="listType" style="margin-left:8px; font-size:13px; padding:2px 6px; border-radius:4px; border:1px solid #d1d5db;">
+        <option value="-">Маркер (-)</option>
+        <option value="1.">Нумерация (1.)</option>
+        <option value="- [ ]">Чекбокс (- [ ])</option>
+      </select>
+    </div>
+    <textarea id="markdownText" readonly></textarea>
+    <button id="copyButton">Скопировать</button>
     <script>
-      const generateButton = document.getElementById('generateButton');
       const markdownTextArea = document.getElementById('markdownText');
+      const copyButton = document.getElementById('copyButton');
+      const listTypeSelect = document.getElementById('listType');
 
-      generateButton.addEventListener('click', () => {
-        parent.postMessage({ pluginMessage: { type: 'generate-markdown' } }, '*');
+      function requestMarkdown() {
+        parent.postMessage({ pluginMessage: { type: 'generate-markdown', listType: listTypeSelect.value } }, '*');
+      }
+
+      listTypeSelect.addEventListener('change', requestMarkdown);
+
+      copyButton.addEventListener('click', () => {
+        markdownTextArea.select();
+        document.execCommand('copy');
+        copyButton.textContent = 'Скопировано!';
+        copyButton.classList.add('copied');
+        setTimeout(() => {
+          copyButton.textContent = 'Скопировать';
+          copyButton.classList.remove('copied');
+        }, 1200);
       });
 
       window.onmessage = async (event) => {
@@ -16,12 +95,16 @@
         if (msg && msg.type === 'markdown-generated') {
           markdownTextArea.value = msg.markdown;
           markdownTextArea.style.display = 'block';
-          markdownTextArea.select();
-          document.execCommand('copy');
-          markdownTextArea.style.display = 'none';
-          alert('Markdown copied to clipboard!');
+          markdownTextArea.classList.add('fade-in');
+          copyButton.style.display = 'inline-block';
+          copyButton.classList.add('fade-in');
+        } else if (msg && msg.type === 'auto-generate') {
+          requestMarkdown();
         }
       };
+
+      // Автоматический запрос Markdown при загрузке
+      requestMarkdown();
     </script>
   </body>
 </html>

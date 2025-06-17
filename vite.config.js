@@ -7,14 +7,17 @@ export default defineConfig({
   build: {
     sourcemap: false,
     minify: 'esbuild',
+    target: 'es2022',
     rollupOptions: {
       input: 'code.ts',
       output: {
-        dir: './', // Например, '.', если это корень проекта
-        entryFileNames: `[name].js`, // Указывает имя выходного файла без хеша
-        // Другие настройки output, если они нужны
+        dir: './',
+        entryFileNames: `[name].js`,
+        format: 'es',
+        generatedCode: {
+          preset: 'es2015'
+        }
       }
-
     }
   }
 });

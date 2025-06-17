@@ -1,9 +1,9 @@
 {
   "compilerOptions": {
-    "target": "es6",
+    "target": "es2022",
     "useDefineForClassFields": true,
     "module": "ESNext",
-    "lib": ["es6"],
+    "lib": ["es2022", "dom"],
     "skipLibCheck": true,
 
     /* Bundler mode */
