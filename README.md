@@ -1,40 +1,43 @@
-Below are the steps to get your plugin running. You can also find instructions at:
+# Export to Markdown List
 
-  https://www.figma.com/plugin-docs/plugin-quickstart-guide/
+A FigJam plugin that turns selected stickies, shapes, text, sections and mind maps into a nested Markdown list, ready to paste into notes, docs, issues or task trackers.
 
-This plugin template uses Typescript and NPM, two standard tools in creating JavaScript applications.
+## Features
 
-First, download Node.js which comes with NPM. This will allow you to install TypeScript and other
-libraries. You can find the download link here:
+- **Selection to Markdown**: converts the current selection into a nested list, keeping the hierarchy of sections, groups and their children
+- **Mind map support**: select a single sticky, shape or text node and the plugin follows its connectors to build the whole branch as a nested list
+- **Three list styles**: bullet (`-`), numbered (`1.`) or checklist (`- [ ]`)
+- **Live update**: the output regenerates automatically whenever the selection changes
+- **One-click copy** of the result to the clipboard
+- **Resizable window**: small, medium and large sizes
 
-  https://nodejs.org/en/download/
+## Usage
 
-Next, install TypeScript using the command:
+1. Open a FigJam file and run the plugin
+2. Select the stickies, shapes, sections or the root of a mind map
+3. Pick a list type
+4. Click **Copy** and paste the Markdown wherever you need it
 
-  npm install -g typescript
+Example output for a small mind map:
 
-Finally, in the directory of your plugin, get the latest type definitions for the plugin API by running:
+```markdown
+- Release plan
+  - Design
+    - Update tokens
+  - Development
+    - Build components
+```
 
-  npm install --save-dev @figma/plugin-typings
+## Local installation
 
-If you are familiar with JavaScript, TypeScript will look very familiar. In fact, valid JavaScript code
-is already valid Typescript code.
+1. Clone this repository
+2. Install dependencies and build: `npm install && npm run build`
+3. In FigJam, go to `Plugins` → `Development` → `Import plugin from manifest…`
+4. Select the `manifest.json` file from this folder
 
-TypeScript adds type annotations to variables. This allows code editors such as Visual Studio Code
-to provide information about the Figma API while you are writing code, as well as help catch bugs
-you previously didn't notice.
+## Development
 
-For more information, visit https://www.typescriptlang.org/
+Built with TypeScript, Vite and the Figma Plugin API.
 
-Using TypeScript requires a compiler to convert TypeScript (code.ts) into JavaScript (code.js)
-for the browser to run.
-
-We recommend writing TypeScript code using Visual Studio code:
-
-1. Download Visual Studio Code if you haven't already: https://code.visualstudio.com/.
-2. Open this directory in Visual Studio Code.
-3. Compile TypeScript to JavaScript: Run the "Terminal > Run Build Task..." menu item,
-    then select "npm: watch". You will have to do this again every time
-    you reopen Visual Studio Code.
-
-That's it! Visual Studio Code will regenerate the JavaScript file every time you save.
+- `npm run build` — build the plugin
+- `npm run watch` — rebuild on every change
